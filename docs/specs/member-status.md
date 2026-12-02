@@ -100,6 +100,7 @@
 19. 이미 `SUSPENDED`인 회원에게 `PATCH /api/members/{id}/suspend`를 다시 호출하면 200과 `status`가 `SUSPENDED`인 회원이 반환된다.
 20. `GET /api/members?status=suspended`(소문자)는 400과 `code`가 `INVALID_MEMBER_STATUS`인 응답을 반환한다.
 21. `GET /api/members?status=`(빈 값)은 200과 전체 회원을 반환한다.
+22. 정지된 회원도 `GET /api/members/{id}` 단건 조회는 200, `DELETE /api/members/{id}` 삭제는 기존과 같은 성공 응답을 반환한다.
 
 ## 5. 미결 사항
 
