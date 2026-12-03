@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+[ "${SKIP_TEST_GATE:-}" = 1 ] && exit 0   # 8회차: 테스트 작성 호출에서는 게이트 끔
 # Stop hook: 테스트가 통과해야만 Claude가 작업을 끝낼 수 있게 한다.
 
 input=$(cat)                              # Claude Code가 보내는 JSON(stdin)
