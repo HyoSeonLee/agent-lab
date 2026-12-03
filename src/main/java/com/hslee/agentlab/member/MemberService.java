@@ -32,12 +32,12 @@ public class MemberService {
 	}
 
 	public Member register(String name, String email) {
-		return memberRepository.save(new Member(null, name, email));
+		return memberRepository.save(new Member(null, name, email, MemberStatus.ACTIVE));
 	}
 
 	public Member rename(Long id, String name) {
 		Member member = getMember(id);
-		return memberRepository.save(new Member(member.id(), name, member.email()));
+		return memberRepository.save(new Member(member.id(), name, member.email(), member.status()));
 	}
 
 	public void deleteMember(Long id) {
