@@ -27,6 +27,12 @@ public class MemberService {
 		return memberRepository.findAll();
 	}
 
+	public List<Member> getMembersByStatus(MemberStatus status) {
+		return memberRepository.findAll().stream()
+			.filter(member -> member.status() == status)
+			.toList();
+	}
+
 	public long countMembers() {
 		return memberRepository.count();
 	}

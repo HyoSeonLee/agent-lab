@@ -25,8 +25,11 @@ public class MemberController {
 	}
 
 	@GetMapping
-	public List<Member> getMembers() {
-		return memberService.getMembers();
+	public List<Member> getMembers(@RequestParam(required = false) String status) {
+		if (status == null || status.isEmpty()) {
+			return memberService.getMembers();
+		}
+		return memberService.getMembersByStatus(MemberStatus.from(status));
 	}
 
 	@GetMapping("/count")
