@@ -14,7 +14,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash .claude/hooks/guard.sh"
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && bash .claude/hooks/guard.sh"
           }
         ]
       }
@@ -24,7 +24,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash .claude/hooks/test-gate.sh",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && bash .claude/hooks/test-gate.sh",
             "timeout": 300
           }
         ]
