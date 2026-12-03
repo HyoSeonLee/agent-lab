@@ -56,6 +56,16 @@ public class MemberController {
 		return memberService.rename(id, request.name());
 	}
 
+	@PatchMapping("/{id}/suspend")
+	public Member suspendMember(@PathVariable Long id) {
+		return memberService.suspend(id);
+	}
+
+	@PatchMapping("/{id}/activate")
+	public Member activateMember(@PathVariable Long id) {
+		return memberService.activate(id);
+	}
+
 	@DeleteMapping("/{id}")
 	@ResponseStatus(HttpStatus.NO_CONTENT)
 	public void deleteMember(@PathVariable Long id) {

@@ -40,6 +40,22 @@ public class MemberService {
 		return memberRepository.save(new Member(member.id(), name, member.email(), member.status()));
 	}
 
+	public Member suspend(Long id) {
+		return changeStatus(id, MemberStatus.SUSPENDED);
+	}
+
+	public Member activate(Long id) {
+		return changeStatus(id, MemberStatus.ACTIVE);
+	}
+
+	private Member changeStatus(Long id, MemberStatus status) {
+		Member member = getMember(id);
+		if (member.status() == status) {
+			return member;
+		}
+		return memberRepository.save(new Member(member.id(), member.name(), member.email(), status));
+	}
+
 	public void deleteMember(Long id) {
 		if (!memberRepository.deleteById(id)) {
 			throw new MemberNotFoundException(id);
