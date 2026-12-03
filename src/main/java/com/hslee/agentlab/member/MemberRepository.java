@@ -18,7 +18,7 @@ public class MemberRepository {
 
 	public Member save(Member member) {
 		Member toSave = member.id() == null
-			? new Member(sequence.incrementAndGet(), member.name(), member.email())
+			? new Member(sequence.incrementAndGet(), member.name(), member.email(), member.status())
 			: member;
 		store.put(toSave.id(), toSave);
 		return toSave;
