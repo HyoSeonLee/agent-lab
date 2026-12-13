@@ -43,6 +43,9 @@ public class MemberService {
 
 	public Member rename(Long id, String name) {
 		Member member = getMember(id);
+		if (member.status() == MemberStatus.SUSPENDED) {
+			throw new MemberSuspendedException(id);
+		}
 		return memberRepository.save(new Member(member.id(), name, member.email(), member.status()));
 	}
 
