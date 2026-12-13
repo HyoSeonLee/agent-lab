@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import com.hslee.agentlab.member.InvalidMemberStatusException;
 import com.hslee.agentlab.member.MemberNotFoundException;
+import com.hslee.agentlab.member.MemberSuspendedException;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -21,6 +22,12 @@ public class GlobalExceptionHandler {
 	@ResponseStatus(HttpStatus.BAD_REQUEST)
 	public ErrorResponse handleInvalidMemberStatus(InvalidMemberStatusException e) {
 		return new ErrorResponse("INVALID_MEMBER_STATUS", e.getMessage());
+	}
+
+	@ExceptionHandler(MemberSuspendedException.class)
+	@ResponseStatus(HttpStatus.CONFLICT)
+	public ErrorResponse handleMemberSuspended(MemberSuspendedException e) {
+		return new ErrorResponse("MEMBER_SUSPENDED", e.getMessage());
 	}
 
 }
