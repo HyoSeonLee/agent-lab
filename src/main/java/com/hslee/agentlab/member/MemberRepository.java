@@ -30,7 +30,7 @@ public class MemberRepository {
 
 	public Optional<Member> findByEmail(String email) {
 		return store.values().stream()
-			.filter(member -> member.email().equals(email))
+			.filter(member -> email.equals(member.email()))
 			.findFirst();
 	}
 
