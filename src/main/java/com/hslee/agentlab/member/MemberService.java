@@ -39,10 +39,18 @@ public class MemberService {
 
 	// 중복 확인과 저장 사이에 다른 등록이 끼어들지 않도록 동기화한다.
 	public synchronized Member register(String name, String email) {
-		if (email != null && memberRepository.findByEmail(email).isPresent()) {
+		requireNotBlank("name", name);
+		requireNotBlank("email", email);
+		if (memberRepository.findByEmail(email).isPresent()) {
 			throw new DuplicateEmailException(email);
 		}
 		return memberRepository.save(new Member(null, name, email, MemberStatus.ACTIVE));
+	}
+
+	private void requireNotBlank(String field, String value) {
+		if (value == null || value.isBlank()) {
+			throw new InvalidMemberRequestException(field);
+		}
 	}
 
 	public Member rename(Long id, String name) {
