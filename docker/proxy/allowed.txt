@@ -1,0 +1,11 @@
+# Claude API
+api.anthropic.com
+# GitHub: clone, push, 이슈, PR
+github.com
+api.github.com
+# Gradle 본체와 의존성
+services.gradle.org
+release-assets.githubusercontent.com
+plugins.gradle.org
+plugins-artifacts.gradle.org
+repo.maven.apache.org
